@@ -1,6 +1,6 @@
 {
   "name": "work-with-alloy",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Work with Alloy MCP, Storage, documentation, and operating context.",
   "author": {
     "name": "Alloy Systems",
@@ -16,5 +16,5 @@
     "knowledge"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.claude.json"
 }
