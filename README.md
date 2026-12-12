@@ -50,7 +50,8 @@ agents.
 - `skills/work-with-alloy/assets/` - shared skill UI assets such as the Alloy icon.
 - `.codex-plugin/plugin.json` - Codex plugin manifest.
 - `.claude-plugin/plugin.json` - Claude Code plugin manifest.
-- `.mcp.json` - Alloy hosted MCP configuration using `ALLOY_TOKEN`.
+- `.mcp.json` - Codex configuration for Alloy Hosted MCP.
+- `.mcp.claude.json` - Claude Code configuration for Alloy Hosted MCP.
 
 ## Shared Skill
 
@@ -83,8 +84,8 @@ These apply to anyone installing the plugin into Claude Code or Codex.
 
 ### 1. `ALLOY_TOKEN` environment variable
 
-The bundled `.mcp.json` reads the Alloy MCP bearer from `ALLOY_TOKEN`. Export
-it in the host shell before starting Claude Code or Codex:
+Both bundled MCP configurations read the Alloy bearer token from `ALLOY_TOKEN`.
+Set it in the host shell before starting Claude Code or Codex:
 
 ```
 export ALLOY_TOKEN="<your-alloy-token>"
@@ -116,9 +117,9 @@ release. After install, Codex reports the plugin as enabled and exposes the
 
 ## Claude Code
 
-The Claude plugin manifest at `.claude-plugin/plugin.json` references the same
-`./skills/` and `./.mcp.json` as the Codex side. Install flow once the Alloy
-marketplace is published:
+The Claude plugin manifest at `.claude-plugin/plugin.json` loads the shared
+`./skills/` and `./.mcp.claude.json`. Its HTTP configuration sets
+`Authorization: Bearer ${ALLOY_TOKEN}`. Install from the Alloy Marketplace:
 
 ```
 /plugin marketplace add Alloy-Systems/alloy-marketplace
@@ -148,7 +149,7 @@ claude mcp list   # expect plugin:work-with-alloy:alloy as connected
 This project follows **semantic versioning** with synchronized releases across
 Claude Code and Codex wrappers. A single version applies to the whole release:
 the shared skill content in `skills/work-with-alloy/`, both `plugin.json`
-manifests, the `.mcp.json` config, and this README. Both
+manifests, the MCP configurations, and this README. Both
 `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` always carry the
 same `version` field.
 
@@ -171,9 +172,9 @@ are confirmed stable.
    `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` `version`
    fields in the same commit.
 3. Cut a git tag on the merge commit: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-4. Bump the corresponding `ref` field in the `Alloy-Systems/alloy-marketplace` repo's
-   `marketplace.json` entry for `work-with-alloy`. Users receive the new
-   version through `/plugin update` only after this marketplace bump.
+4. Update the `work-with-alloy` entries in `.agents/plugins/marketplace.json`
+   and `.claude-plugin/marketplace.json` in `Alloy-Systems/alloy-marketplace`.
+   Set both refs to the new tag and update the Claude Code plugin version.
 5. Untagged commits on `main` are visible to anyone reading the repo but are
    not delivered through `/plugin install` or `/plugin update` until the
    marketplace points at a new tag.
