@@ -3,7 +3,9 @@
     "alloy": {
       "type": "http",
       "url": "https://api.alloy.cx/mcp",
-      "bearer_token_env_var": "ALLOY_TOKEN"
+      "env_http_headers": {
+        "api-key": "ALLOY_TOKEN"
+      }
     }
   }
 }

@@ -80,36 +80,84 @@ user's environment or secret store.
 
 ## Prerequisites
 
-These apply to anyone installing the plugin into Claude Code or Codex.
+You need an Alloy account. You don't need a token: the plugin connects through
+browser sign-in unless `ALLOY_TOKEN` is set.
 
-### 1. `ALLOY_TOKEN` environment variable
+After installing or updating the plugin, restart Claude Code or Codex so it loads
+the bundled MCP configuration.
 
-Both bundled MCP configurations read the Alloy bearer token from `ALLOY_TOKEN`.
-Set it in the host shell before starting Claude Code or Codex:
+## Connect to Alloy
 
-```
+### Browser sign-in (recommended)
+
+Install the plugin, start the sign-in from your client, then choose your
+organization in Alloy and select **Approve**. The agent connects to your personal
+Ally in that organization, with your permissions.
+
+| Client | Start the sign-in |
+|---|---|
+| Claude Code | Run `/mcp`, select the Alloy server, and choose **Authenticate**. |
+| Codex | Run `codex mcp login alloy` in your terminal, then restart Codex. |
+
+To disconnect, open **Organization settings → API Tokens → Connected apps** in
+Alloy.
+
+### Token (`ALLOY_TOKEN`)
+
+Use a token to connect to a specific AI teammate, or when nobody can sign in
+through a browser, such as on a server or in CI. Set it in the environment that
+starts Claude Code or Codex:
+
+```bash
 export ALLOY_TOKEN="<your-alloy-token>"
 ```
 
-Get a token at https://alloy.cx/docs/reference/tech-docs/hosted-mcp.
+- A teammate MCP token, from the teammate's **PATs** tab, connects to that teammate.
+- A personal access token, from **Organization settings → API Tokens**, connects
+  to your personal Ally.
 
-### 2. Host restart after install
+If you already use `ALLOY_TOKEN`, keep it set. Nothing else changes.
 
-The plugin's MCP server is loaded by the host at startup. After installing or
-updating the plugin, restart the host so it can load the bundled MCP config.
+If you have both a valid token and a browser sign-in, Claude Code uses the token
+and Codex uses the sign-in. To make Codex use the token, run
+`codex mcp logout alloy`.
+
+### Troubleshooting
+
+- **Alloy tools are missing in Codex.** Codex isn't signed in, or `ALLOY_TOKEN` is
+  invalid. Run `codex mcp login alloy` or set a valid token, then restart Codex.
+- **The client asks you to sign in although `ALLOY_TOKEN` is set.** The token is
+  invalid or was deleted, or the client didn't start with the variable. Set a
+  valid token and restart the client. To use browser sign-in instead, remove
+  `ALLOY_TOKEN`, restart the client, and sign in.
+- **The agent opens your personal Ally instead of a specific teammate.** The client
+  is using browser sign-in or a personal access token. Set a teammate MCP token. In
+  Codex, also run `codex mcp logout alloy`. Then restart the client.
+
+For more detail, see the
+[Hosted MCP reference](https://alloy.cx/docs/reference/tech-docs/hosted-mcp).
+
+### How the configuration works
+
+Both MCP configurations send `ALLOY_TOKEN` in the `api-key` header, not in
+`Authorization`. Clients don't offer browser sign-in when an `Authorization` token
+is configured. When `ALLOY_TOKEN` isn't set, the header is empty or missing and
+Alloy asks the client to sign in. Don't move the token back to `Authorization` or
+`bearer_token_env_var`.
 
 ## Codex
 
 The Codex plugin manifest references `./skills/` and `./.mcp.json`.
 
-Set `ALLOY_TOKEN` in the host environment before using the bundled MCP config.
-
-Marketplace registration and app-server install have been validated with Codex
-0.125.0:
-
 ```bash
 codex plugin marketplace add Alloy-Systems/alloy-marketplace
+codex plugin add work-with-alloy@alloy-marketplace
+codex mcp login alloy   # skip this if you use ALLOY_TOKEN
 ```
+
+Installation, sign-in, and token connections were tested with Codex 0.153.2.
+When Codex connects with `ALLOY_TOKEN`, `codex mcp list` still shows
+`Not logged in`. This is expected.
 
 Codex installs `work-with-alloy` from the marketplace entry pointing at a tagged
 release. After install, Codex reports the plugin as enabled and exposes the
@@ -118,8 +166,7 @@ release. After install, Codex reports the plugin as enabled and exposes the
 ## Claude Code
 
 The Claude plugin manifest at `.claude-plugin/plugin.json` loads the shared
-`./skills/` and `./.mcp.claude.json`. Its HTTP configuration sets
-`Authorization: Bearer ${ALLOY_TOKEN}`. Install from the Alloy Marketplace:
+`./skills/` and `./.mcp.claude.json`. Install from the Alloy Marketplace:
 
 ```
 /plugin marketplace add Alloy-Systems/alloy-marketplace
@@ -136,13 +183,15 @@ default. Before `/plugin install`, make sure one of these is true:
   git config --global url."https://github.com/".insteadOf "git@github.com:"
   ```
 
-Set `ALLOY_TOKEN` in the host environment before using the bundled MCP config.
-
-After install, restart Claude Code and confirm registration:
+After install, restart Claude Code, run `/mcp`, select the Alloy server, and choose
+**Authenticate**. Skip this if you use `ALLOY_TOKEN`. Then check the connection:
 
 ```
 claude mcp list   # expect plugin:work-with-alloy:alloy as connected
 ```
+
+Token connections were tested with Claude Code 2.1.92 and 2.1.355, and sign-in
+with 2.1.355.
 
 ## Versioning policy
 
