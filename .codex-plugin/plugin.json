@@ -1,6 +1,6 @@
 {
   "name": "work-with-alloy",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Work with Alloy MCP, Storage, documentation, and operating context.",
   "author": {
     "name": "Alloy Systems",

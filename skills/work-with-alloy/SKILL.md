@@ -22,6 +22,9 @@ If Alloy MCP is unavailable, check for deferred tools first. For Storage work,
 use the Private API when the user has provided an appropriate PAT. When the task
 needs MCP-specific capabilities, help the user connect through the
 [hosted MCP setup guide](https://alloy.cx/docs/reference/tech-docs/hosted-mcp).
+For Hosted MCP, use browser sign-in (OAuth) only in Codex, Claude and Claude Code.
+In other clients, offer OAuth and personal access tokens (PATs) according to
+client support. Never ask the user to paste credentials into chat.
 Continue any independent work already authorized by the user.
 
 ## Before each new Alloy action or task
