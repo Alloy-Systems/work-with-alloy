@@ -3,7 +3,7 @@
   "name": "cx.alloy/alloy",
   "title": "Alloy",
   "description": "AI workspace — shared knowledge, skills, and tools for AI agents",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://alloy.cx",
   "repository": {
     "url": "https://github.com/Alloy-Systems/work-with-alloy",
@@ -16,8 +16,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer token from your Alloy AI teammate's PATs tab (format: Bearer <token>)",
-          "isRequired": true,
+          "description": "Optional. Leave empty to sign in through the browser (OAuth). To use a token instead, enter Bearer <token>.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
