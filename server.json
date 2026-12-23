@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional. Leave empty to sign in through the browser (OAuth). To use a token instead, enter Bearer <token>.",
+          "description": "Leave blank for OAuth. Codex and Claude use OAuth only. Other clients can also use a personal access token (Bearer <PAT>).",
           "isRequired": false,
           "isSecret": true
         }

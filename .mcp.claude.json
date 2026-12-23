@@ -2,10 +2,7 @@
   "mcpServers": {
     "alloy": {
       "type": "http",
-      "url": "https://api.alloy.cx/mcp",
-      "headers": {
-        "api-key": "${ALLOY_TOKEN:-}"
-      }
+      "url": "https://api.alloy.cx/mcp"
     }
   }
 }
